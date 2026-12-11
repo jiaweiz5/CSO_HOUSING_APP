@@ -4,65 +4,175 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
-}
+    /* Predefined Tailwind shadcn components - Do not change */
 
-@layer base {
+    --background: 220 50% 98%; /* page background */
+    --foreground: 221 46% 20%; /* navy text */
+
+    --card: 0 0% 100%; /* card background + text */
+    --card-foreground: 221 46% 20%;
+    --popover: 0 0% 100%; /* dropdown/popover background + text */
+    --popover-foreground: 221 46% 20%;
+
+    --primary: 221 46% 20%; /* navy header + primary buttons */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 35% 94%; /* light grayblue for secondary buttons */
+    --secondary-foreground: 221 46% 20%;
+
+    --muted: 217 35% 94%; /* gray background + text for helper labels */
+    --muted-foreground: 217 14% 43%;
+    --accent: 212 56% 95%; /* hover highlight */
+    --accent-foreground: 221 46% 20%;
+
+    --destructive: var(--danger); /* red background + text */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 35% 90%; /* card border color */
+    --input: 217 35% 87%; /* text input + select border color */
+    --ring: 212 69% 39%; /* focus outline color */
+    --radius: 0.5rem; /* corner rounding */
+
+    /* Predefined Tailwind shadcn components - Do not change */
+    
+
+    /* UCSD branding colors */
+    --gold: 48 100% 50%; /* gold text color */
+    --link: 212 69% 39%; /* light blue text color */
+    --info-bg: 212 56% 95%; /* light blue info panel */
+    --row-selected: 214 60% 95%;
+
+    /* pill colors */
+    --success: 137 39% 29%; /* green text color + background */
+    --success-bg: 134 33% 92%;
+    --warning: 45 100% 24%; /* yellow text color + background */
+    --warning-bg: 46 91% 90%;
+    --responding: 212 69% 39%; /* blue text color + background */
+    --responding-bg: 212 52% 94%;
+    --danger: 0 59% 40%; /* red text color + background */
+    --danger-bg: 0 70% 94%;   
+  }
+
   * {
     @apply border-border;
   }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+@layer components {
+  /* text above page headers, blue is same color as link */
+  .eyebrow-blue {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: hsl(var(--link));
+  }
+  .eyebrow-gold {
+    color: hsl(var(--gold));
+  }
+
+  /* White bordered card used for forms, tables, ticket details */
+  .panel {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.5rem;
+  }
+
+  /* Dark navy panels */
+  .panel-dark {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-radius: 0.75rem;
+  }
+
+  /* Light blue info panels */
+  .info-panel {
+    background: hsl(var(--info-bg));
+    border-radius: 0.375rem;
+    padding: 1rem 1.25rem;
+  }
+
+  /* navy blue text for ticket input labels */
+  .form-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  /* Status pill shape + colors for each status type */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    padding: 0.25rem 0.875rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .pill-queue {
+    background: hsl(var(--success-bg));
+    color: hsl(var(--success));
+  }
+  .pill-review {
+    background: hsl(var(--warning-bg));
+    color: hsl(var(--warning));
+  }
+  .pill-responding {
+    background: hsl(var(--responding-bg));
+    color: hsl(var(--responding));
+  }
+  .pill-live {
+    background: hsl(var(--success-bg));
+    color: hsl(var(--success));
+  }
+
+  /* Green dot for live update pill + design asthetic*/
+  .pill-live::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+
+  .pill-danger {
+    background: hsl(var(--danger-bg));
+    color: hsl(var(--danger));
+  }
+
+  /* Highlighted row in the queue table (selected ticket) */
+  .row-selected {
+    background: hsl(var(--row-selected));
+    box-shadow: inset 3px 0 0 hsl(var(--link));
+  }
+
+  /* Bolded blue text for labels indicating to open/edit ticket */
+  .open-panel {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: hsl(var(--link));
+  }
+
+  /* Bolded red text indicating delete or deny operations */
+  .danger {
+    color: hsl(var(--danger));
   }
 }
