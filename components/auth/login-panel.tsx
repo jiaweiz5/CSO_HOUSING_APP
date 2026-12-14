@@ -6,13 +6,14 @@ import {
   useState,
 } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 
 type LoginMode = "student" | "cso"; //slider to switch between student and CSO login
 
 const supabase = createClient();
 
-function isValidEmail(email: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email); //basic email validation check invalid: example: abc, abc@. 
+function isValidEmail(email: string) { //Even when they enter the code to here, it would be treated as an ordinary text
+  return (email.length <= 30 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)); //basic email validation check invalid: example: abc, abc@. 
 }
 
 async function sendStudentLink(email: string) { //sending the student verification link to the email provided, if the email is valid, it will send the link to the email, if not, it will throw an error
@@ -44,6 +45,7 @@ async function sendStudentLink(email: string) { //sending the student verificati
 }
 
 export default function LoginPanel() {
+  const router = useRouter();
   const [mode, setMode] = useState<LoginMode>("student");
   const [email, setEmail] = useState("");
   const [staffPhone, setStaffPhone] = useState("");
@@ -99,18 +101,44 @@ export default function LoginPanel() {
   }
 
 
-  function handleCsoSubmit(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
+    async function handleCsoSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-  if (!staffPhone.trim()) {
-    setMessage(
-      "Enter the phone number associated with your CSO account.",
-    );
-    return;
+    setIsSending(true);
+    setMessage("");
+
+    try {
+      const response = await fetch("/cso/api/lookup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          phone: staffPhone,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "CSO lookup failed.");
+      }
+
+      console.log("CSO found:", result.cso);
+
+      router.push("/cso/test");
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Unable to check the CSO roster.";
+
+      console.error("[browser] CSO lookup failed:", errorMessage);
+      setMessage(errorMessage);
+    } finally {
+      setIsSending(false);
+    }
   }
-
-  setMessage("Checking your CSO information...");
-}
 
   function switchMode(newMode: LoginMode) {
     setMode(newMode);
@@ -230,6 +258,7 @@ export default function LoginPanel() {
                 id="student-email"
                 name="email"
                 type="email"
+                maxLength={30} //30 word limit for email address prevent code input
                 autoComplete="email"
                 placeholder="you@example.com"
                 value={email}
