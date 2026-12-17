@@ -1,3 +1,9 @@
+import LoginPanel from "@/components/auth/login-panel";
+
 export default function Home() {
-  return <div>Login</div>;
+  return (
+    <main>
+      <LoginPanel />
+    </main>
+  );
 }
